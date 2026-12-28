@@ -1,0 +1,38 @@
+name: snipe
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snipe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Decode token
+        run: echo "${{ secrets.SNIPE_TOKEN_B64 }}" | base64 -d > token.txt
+
+      - name: Run snipe
+        run: timeout 21300 python3 snipe.py || true
+
+      - name: Commit SUCCESS file
+        if: always()
+        run: |
+          if ls SUCCESS_*.txt 1>/dev/null 2>&1; then
+            git config user.name "snipe-bot"
+            git config user.email "snipe-bot@users.noreply.github.com"
+            git add SUCCESS_*.txt
+            git commit -m "🎉 handle captured"
+            git push || true
+          fi

@@ -24,7 +24,7 @@ jobs:
         run: echo "${{ secrets.SNIPE_TOKEN_B64 }}" | base64 -d > token.txt
 
       - name: Run snipe
-        run: timeout 21300 python3 snipe.py || true
+        run: timeout 21300 python3 -u snipe.py || true
 
       - name: Commit SUCCESS file
         if: always()

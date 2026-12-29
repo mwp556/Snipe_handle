@@ -3,7 +3,7 @@
 import os, sys, time, urllib.error, urllib.request
 from datetime import datetime
 
-TARGETS = ["TEEM"]
+TARGETS = ["NullsMoon"]
 SPEED = 1.0
 STOP_ON_SUCCESS = True
 

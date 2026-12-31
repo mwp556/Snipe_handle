@@ -4,7 +4,7 @@ import os, sys, time, urllib.error, urllib.request
 from datetime import datetime
 
 TARGETS = ["Evil"]
-SPEED = 1.0
+SPEED = 0.7
 STOP_ON_SUCCESS = True
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
